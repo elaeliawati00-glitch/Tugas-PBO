@@ -1,7 +1,7 @@
 package projek_pbo;
 
 import java.util.ArrayList;
-
+// induk class
 public class dataPanitia1{
     public String ketua = " ";
     public String jabatan = " ";
@@ -30,7 +30,7 @@ public class dataPanitia1{
         System.out.println("Jabatan Ketua :" + jabatan);
     }
 }
-
+// chile clas
 class detailpanitia extends dataPanitia1{
     public ArrayList<String> devisi = new ArrayList<>();
     public ArrayList<String> anggota = new ArrayList<>();
@@ -62,8 +62,7 @@ class detailpanitia extends dataPanitia1{
         System.out.print("\n=== Data anggota ===");
         for(int i = 0; i < devisi.size(); i++){
             System.out.println("\nDivisi :" + devisi.get(i));
-        
-
+            
         for(int j=0; j < anggota.size(); j++){
             if(devisi.get(j). equals(devisi.get(i))){
                 System.out.print("-" + anggota.get(j));
@@ -80,7 +79,7 @@ class detailpanitia extends dataPanitia1{
 }
     }
 }
-
+// chile calss dari detail panitia 
 class tanggungjawab extends detailpanitia{
     public String tugas = " ";
 

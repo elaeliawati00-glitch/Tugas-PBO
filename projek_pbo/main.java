@@ -14,7 +14,6 @@ public class main {
         ArrayList<datastatus> daftarstatus = new ArrayList<>();
 
         int pilih;
-
         do {
             System.out.println("\n=========================================");
             System.out.println("       SISTEM MANAJEMEN EVENT");
@@ -58,63 +57,58 @@ public class main {
 
                     // ======== DATA PANITIA ========
         
-System.out.println("\n======== DATA PANITIA ========");
+                    System.out.println("\n======== DATA PANITIA ========");
 
-System.out.print("Nama ketua: ");
-String ketua = input.nextLine();
+                    System.out.print("Nama ketua: ");
+                    String ketua = input.nextLine();
 
-System.out.print("Jabatan ketua: ");
-String jabatan = input.nextLine();
+                    System.out.print("Jabatan ketua: ");
+                    String jabatan = input.nextLine();
 
-System.out.print("Tanggung jawab ketua: ");
-String tugas = input.nextLine();
+                    System.out.print("Tanggung jawab ketua: ");
+                    String tugas = input.nextLine();
 
-// Membuat objek dari Grandchild Class
-tanggungjawab panitia = new tanggungjawab(
-    ketua, jabatan, tugas
-);
+                    // Membuat objek dari Grandchild Class
+                    tanggungjawab panitia = new tanggungjawab(
+                        ketua, jabatan, tugas
+                    );
 
-// ======== DATA DIVISI DAN ANGGOTA ========
-System.out.println("\n======== DATA DIVISI DAN ANGGOTA ========");
+                    // ======== DATA DIVISI DAN ANGGOTA ========
+                    System.out.println("\n======== DATA DIVISI DAN ANGGOTA ========");
+                    String ulang;
 
-String ulang;
+                       do {
+                            System.out.print("Nama divisi: ");
+                            String devisi = input.nextLine();
 
-do {
-    System.out.print("Nama divisi: ");
-    String devisi = input.nextLine();
+                            System.out.print("Nama anggota: ");
+                            String anggota = input.nextLine();
 
-    System.out.print("Nama anggota: ");
-    String anggota = input.nextLine();
+                            panitia.tambahdevisi(devisi, anggota);
 
-    panitia.tambahdevisi(devisi, anggota);
-
-    System.out.print("Tambah divisi dan anggota lagi? (y/n): ");
-    ulang = input.nextLine();
-
-} while (ulang.equalsIgnoreCase("y"));
+                            System.out.print("Tambah divisi dan anggota lagi? (y/n): ");
+                                 ulang = input.nextLine();
+                            } while (ulang.equalsIgnoreCase("y"));
 
 
-// ======== DATA BARANG ========
-System.out.println("\n======== DATA BARANG ========");
+                    // ======== DATA BARANG ========
+                    System.out.println("\n======== DATA BARANG ========");
+                    String ulangBarang;
+                    do {
+                        System.out.println("Nama barang: ");
+                        String namabarang = input.nextLine();
 
-String ulangBarang;
+                        System.out.println("Jumlah barang: ");
+                        String jumblahbarang = input.nextLine();
 
-do {
-    System.out.println("Nama barang: ");
-    String namabarang = input.nextLine();
+                        panitia.tambahbarang(namabarang, jumblahbarang);
 
-    System.out.println("Jumlah barang: ");
-    String jumblahbarang = input.nextLine();
+                        System.out.println("Tambah barang lagi? (y/n): ");
+                        ulangBarang = input.nextLine();
+                    } while (ulangBarang.equalsIgnoreCase("y"));
 
-    panitia.tambahbarang(namabarang, jumblahbarang);
-
-    System.out.println("Tambah barang lagi? (y/n): ");
-    ulangBarang = input.nextLine();
-
-} while (ulangBarang.equalsIgnoreCase("y"));
-
-// Menyimpan objek panitia
-daftarpanitia.add(panitia);
+                    // Menyimpan objek panitia
+                    daftarpanitia.add(panitia);
                     // ======== DATA SPONSOR ========
                     System.out.println("\n======== DATA SPONSOR ========");
                     System.out.print("Nama sponsor: ");
@@ -156,11 +150,9 @@ daftarpanitia.add(panitia);
 
                             dataacara dataacara = daftaracara.get(i);
                            dataacara. getdataacara();
-                    
                         }
                     }
                          
-                   
                     // ======== MENAMPILKAN DATA PANITIA ========
                     System.out.println("\n=== SELURUH DATA PANITIA ===");
 
@@ -172,10 +164,8 @@ daftarpanitia.add(panitia);
                            
                             tanggungjawab datapanitia = daftarpanitia.get(i);
                             datapanitia.tampilkantanggungjawab();
-
                         }
                     }
-               
 
                     // ======== MENAMPILKAN DATA SPONSOR ========
                     System.out.println("\n=== SELURUH DATA SPONSOR ===");
@@ -187,8 +177,6 @@ daftarpanitia.add(panitia);
                             System.out.println("\nData sponsor ke-" + (i + 1));
                             datasponsor datasponsor = daftarsponsor.get(i);
                             datasponsor. getsponsor();
-
-                      
                         }
                     }
 
@@ -215,19 +203,16 @@ daftarpanitia.add(panitia);
                     for (int i = 0; i < daftaracara.size(); i++) {
                         System.out.println("====== Data acara ke-" + (i + 1) + "=========");
                     }
-
                     System.out.print("Pilih nomor acara yang ingin diedit: ");
 
                     try {
                         int nomor = Integer.parseInt(input.nextLine());
-
                         if (nomor < 1 || nomor > daftaracara.size()) {
                             System.out.println("Nomor acara tidak tersedia.");
                             break;
                         }
 
                         int indeks = nomor - 1;
-
                         System.out.println("=====Masukkan data acara yang baru=====");
                         System.out.print("Nama acara baru: ");
                         String namaBaru = input.nextLine();
@@ -248,9 +233,7 @@ daftarpanitia.add(panitia);
                         );
 
                         daftaracara.set(indeks, acaraBaru);
-
                         System.out.println("Data acara berhasil diedit!");
-
                     } catch (NumberFormatException e) {
                         System.out.println("Nomor harus berupa angka!");
                     }
